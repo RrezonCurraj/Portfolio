@@ -2,6 +2,7 @@ import { act, fireEvent, render } from "@testing-library/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Timeline } from "@/components/ui/Timeline";
+import { COMPACT_LAYOUT_QUERY } from "@/lib/useCompactLayout";
 
 const items = [0, 1, 2].map(index => ({
   id: `milestone-${index}`,
@@ -11,7 +12,7 @@ const items = [0, 1, 2].map(index => ({
   description: "Shipped accessible experiences.",
 }));
 
-function renderTimeline(reducedMotion = false) {
+function renderTimeline(reducedMotion = false, compact = false) {
   const originalMatchMedia = window.matchMedia;
   const originalObserver = window.ResizeObserver;
   let width = 400;
@@ -20,7 +21,7 @@ function renderTimeline(reducedMotion = false) {
   let resize: ResizeObserverCallback | undefined;
   const disconnect = jest.fn();
   window.matchMedia = jest.fn().mockImplementation(query => ({
-    matches: query === "all" || (reducedMotion && query === "(prefers-reduced-motion: reduce)"), media: query, onchange: null,
+    matches: query === "all" || (reducedMotion && query === "(prefers-reduced-motion: reduce)") || (compact && query === COMPACT_LAYOUT_QUERY), media: query, onchange: null,
     addListener: jest.fn(), removeListener: jest.fn(),
     addEventListener: jest.fn(), removeEventListener: jest.fn(),
     dispatchEvent: jest.fn(),
@@ -77,6 +78,7 @@ it("reveals milestones without per-frame geometry reads or tween allocations", (
   const fixture = renderTimeline();
   const set = jest.spyOn(gsap, "set");
   try {
+    expect(fixture.trigger.vars.scrub).toBe(true);
     expect(Number(gsap.getProperty(fixture.milestones[0].querySelector("[data-reveal]")!, "opacity"))).toBe(0);
     fixture.milestoneReads.mockClear();
     set.mockClear();
@@ -95,13 +97,46 @@ it("reveals milestones without per-frame geometry reads or tween allocations", (
   } finally { set.mockRestore(); fixture.dispose(); }
 });
 
+it("smooths compact touch scrolling while keeping keyboard destinations aligned", () => {
+  const fixture = renderTimeline(false, true);
+  try {
+    expect(fixture.trigger.vars.scrub).toBe(0.16);
+    fixture.trigger.start = 500;
+    fixture.trigger.end = 1500;
+    act(() => { fixture.trigger.animation!.progress(0.1); });
+    jest.mocked(window.scrollTo).mockClear();
+    fireEvent.keyDown(fixture.viewport, { key: "End" });
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: fixture.trigger.end, behavior: "instant" });
+  } finally { fixture.dispose(); }
+});
+
+it("brings an entry forward in focus and sends it back into blur as it leaves", () => {
+  const fixture = renderTimeline();
+  try {
+    const depth = fixture.milestones[0].querySelector<HTMLElement>("[data-depth]")!;
+    act(() => { fixture.trigger.animation!.progress(.46); });
+    const focusedScale = Number(gsap.getProperty(depth, "scaleX"));
+    expect(focusedScale).toBeCloseTo(1.28, 2);
+    expect(depth.style.filter).toBe("blur(0.00px)");
+    act(() => { fixture.trigger.animation!.progress(.8); });
+    expect(Number(gsap.getProperty(depth, "scaleX"))).toBeLessThan(.8);
+    expect(Number(gsap.getProperty(depth, "z"))).toBeLessThan(-400);
+    expect(Number(gsap.getProperty(depth, "opacity"))).toBeLessThan(.5);
+    expect(parseFloat(depth.style.filter.slice(5))).toBeGreaterThan(6);
+    fixture.unmount();
+    expect(depth.style.transform).toBe("");
+    expect(depth.style.filter).toBe("");
+  } finally { fixture.dispose(); }
+});
+
 it("does not rewrite milestones that stay fully revealed or hidden", () => {
   const fixture = renderTimeline();
   const observer = new MutationObserver(() => {});
   try {
     act(() => { fixture.trigger.animation!.progress(0.6); });
-    observer.observe(fixture.milestones[0], { subtree: true, attributes: true, attributeFilter: ["style"] });
-    observer.observe(fixture.milestones[2], { subtree: true, attributes: true, attributeFilter: ["style"] });
+    for (const index of [0, 2]) for (const node of fixture.milestones[index].querySelectorAll("[data-reveal]")) {
+      observer.observe(node, { subtree: true, attributes: true, attributeFilter: ["style"] });
+    }
     act(() => { fixture.trigger.animation!.progress(0.604); });
     expect(observer.takeRecords()).toHaveLength(0);
   } finally { observer.disconnect(); fixture.dispose(); }

@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollImmediately } from "@/lib/scroll";
+import { COMPACT_LAYOUT_QUERY } from "@/lib/useCompactLayout";
 import { cn } from "@/lib/utils";
 import styles from "./Timeline.module.css";
 
@@ -43,7 +44,7 @@ export function Timeline({ items, title, periodLabel, label, hint, image, imageA
     const track = slider.current;
     if (!section || !frame || !track || !items.length) return;
     const media = gsap.matchMedia();
-    media.add({ all: "all", reduce: "(prefers-reduced-motion: reduce)", short: "(max-height: 600px)" }, context => {
+    media.add({ all: "all", reduce: "(prefers-reduced-motion: reduce)", short: "(max-height: 600px)", compact: COMPACT_LAYOUT_QUERY }, context => {
       if (context.conditions?.reduce || context.conditions?.short) return;
       section.setAttribute("data-animated", "");
       if (!frame.clientWidth) { section.removeAttribute("data-animated"); return; }
@@ -51,12 +52,26 @@ export function Timeline({ items, title, periodLabel, label, hint, image, imageA
         const stem = element.querySelector<HTMLElement>("[data-stem]");
         const dot = element.querySelector<HTMLElement>("[data-dot]");
         const content = Array.from(element.querySelectorAll<HTMLElement>("[data-reveal]"));
+        const depth = element.querySelector<HTMLElement>("[data-depth]");
+        gsap.set(depth, { scale: 1, y: 0, z: 0, rotationY: 0, opacity: 1, filter: "blur(0px)" });
         gsap.set(stem, { scaleY: 0 });
         gsap.set(dot, { scale: 0 });
-        gsap.set(content, { force3D: true, y: 24, opacity: 0 });
+        gsap.set(content, { force3D: !context.conditions?.compact, y: 24, opacity: 0 });
         return {
           element,
+          depth,
           left: 0,
+          width: 0,
+          focusY: 0,
+          peakScale: context.conditions?.compact ? 1.12 : 1.28,
+          depthPosition: NaN,
+          scaleX: gsap.quickSetter(depth, "scaleX"),
+          scaleY: gsap.quickSetter(depth, "scaleY"),
+          z: gsap.quickSetter(depth, "z", "px"),
+          y: gsap.quickSetter(depth, "y", "px"),
+          opacity: gsap.quickSetter(depth, "opacity"),
+          rotation: gsap.quickSetter(depth, "rotationY", "deg"),
+          blur: gsap.quickSetter(depth, "filter"),
           eased: undefined as number | undefined,
           stem: gsap.quickSetter(stem, "scaleY"),
           dotX: gsap.quickSetter(dot, "scaleX"),
@@ -68,23 +83,49 @@ export function Timeline({ items, title, periodLabel, label, hint, image, imageA
         };
       });
       let width = 0;
+      let disposed = false;
       let travel = 0;
       const distance = () => travel;
       const measure = () => {
         width = frame.clientWidth;
+        section.style.setProperty("--timeline-frame-width", `${width}px`);
         travel = Math.max(0, track.scrollWidth - width);
         const left = frame.getBoundingClientRect().left;
         const x = Number(gsap.getProperty(track, "x"));
         for (const milestone of milestones) {
           milestone.left = milestone.element.getBoundingClientRect().left - left - x;
+          milestone.width = milestone.element.offsetWidth;
+          milestone.focusY = (frame.clientHeight - 40) / 2 - (milestone.element.offsetTop + (milestone.depth?.offsetTop ?? 0) + (milestone.depth?.offsetHeight ?? 0) / 2);
+          const desiredScale = context.conditions?.compact ? 1.12 : 1.28;
+          milestone.peakScale = milestone.depth?.offsetHeight && frame.clientHeight
+            ? Math.min(desiredScale, Math.max(.75, (frame.clientHeight - 150) / milestone.depth.offsetHeight)) : desiredScale;
         }
         section.style.setProperty("--timeline-travel", `${travel}px`);
       };
       measure();
       const reveal = () => {
+        if (disposed) return;
         const offset = Number(gsap.getProperty(track, "x"));
         for (const milestone of milestones) {
           const x = milestone.left + offset;
+          const position = Math.round(gsap.utils.clamp(-1, 1, (x + milestone.width / 2 - width / 2) / (width * .55)) * 1000) / 1000;
+          if (position !== milestone.depthPosition) {
+            milestone.depthPosition = position;
+            const distance = Math.abs(position);
+            const departure = gsap.utils.clamp(0, 1, (distance - .46) / .54);
+            const focus = 1 - departure * departure * (3 - 2 * departure);
+            const compact = context.conditions?.compact;
+            const restingScale = Math.min(compact ? .78 : .64, milestone.peakScale * .8);
+            const scale = restingScale + focus * (milestone.peakScale - restingScale);
+            milestone.scaleX(scale);
+            milestone.scaleY(scale);
+            milestone.z(-(1 - focus) * (compact ? 220 : 600));
+            milestone.y(milestone.focusY * focus + position * departure * (compact ? 36 : 90));
+            milestone.opacity((compact ? .55 : .28) + focus * (compact ? .45 : .72));
+            milestone.rotation(-position * departure * (compact ? 10 : 26));
+            const visible = x + milestone.width > 0 && x < width;
+            milestone.blur(`blur(${visible ? ((1 - focus) * (compact ? 3 : 9)).toFixed(2) : 0}px)`);
+          }
           const amount = gsap.utils.clamp(0, 1, (width * 0.95 - x) / (width * 0.42));
           const eased = 1 - Math.pow(1 - amount, 3);
           if (milestone.eased === eased) continue;
@@ -105,7 +146,7 @@ export function Timeline({ items, title, periodLabel, label, hint, image, imageA
           trigger: section,
           start: () => `top top+=${(document.querySelector(".site-header")?.getBoundingClientRect().height ?? 88) + 12}`,
           end: () => `+=${Math.max(1, distance())}`,
-          scrub: true,
+          scrub: context.conditions?.compact ? 0.16 : true,
           invalidateOnRefresh: true,
           onRefreshInit: measure,
           onRefresh: reveal,
@@ -124,10 +165,18 @@ export function Timeline({ items, title, periodLabel, label, hint, image, imageA
       });
       resize.observe(frame);
       return () => {
+        disposed = true;
+        animation.eventCallback("onUpdate", null);
+        for (const milestone of milestones) {
+          milestone.depth?.style.removeProperty("transform");
+          milestone.depth?.style.removeProperty("filter");
+          milestone.depth?.style.removeProperty("opacity");
+        }
         resize.disconnect();
         trigger.current = null;
         section.removeAttribute("data-animated");
         section.style.removeProperty("--timeline-travel");
+        section.style.removeProperty("--timeline-frame-width");
       };
     });
     return () => media.revert();
@@ -166,6 +215,7 @@ export function Timeline({ items, title, periodLabel, label, hint, image, imageA
               <li key={item.id} data-milestone className={cn(styles.milestone, index % 2 ? styles.bottom : styles.top)} style={{ gridColumn: index + 1 }}>
                 <div data-stem className={styles.stem} aria-hidden="true" />
                 <div data-dot className={styles.dot} aria-hidden="true" />
+                <div data-depth className={styles.depth}>
                 <div data-reveal>
                   <p className={styles.period}>{item.period}</p>
                   <Heading className={styles.company}>{item.title}</Heading>
@@ -174,6 +224,7 @@ export function Timeline({ items, title, periodLabel, label, hint, image, imageA
                 <ul data-reveal className={styles.description}>
                   {item.description.split("\n").filter(Boolean).map(line => <li key={line}>{line.replace(/^[•-]\s*/, "")}</li>)}
                 </ul>
+                </div>
               </li>
             ))}
           </ol>

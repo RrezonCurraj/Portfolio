@@ -571,6 +571,7 @@ export const portfolioCopy = {
     contact: "Let’s talk",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    menuClose: "Close",
     sections: "Sections",
     mobileSections: "Mobile sections",
     additionalNavigation: "Additional navigation",

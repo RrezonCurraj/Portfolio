@@ -456,7 +456,7 @@ describe("compact navigation", () => {
     expect(within(menu).getByRole("link", { name: "Education & training" })).toHaveAttribute("href", "#education");
     expect(within(menu).getByRole("link", { name: "Download CV" })).toHaveAttribute("download");
     fireEvent.keyDown(window, { key: "Escape" });
-    expect(menu).not.toBeInTheDocument();
+    expect(menu).not.toBeVisible();
     expect(trigger).toHaveFocus();
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole("button", { name: "Résumé view" }));

@@ -1,6 +1,10 @@
 .root { --milestone-width: clamp(400px, 43vw, 480px); --intro-width: 260px; --timeline-height: calc(100svh - var(--sticky-header-height, 88px) - 24px); }
 .viewport { position: relative; }
 .viewport:focus-visible { outline-offset: 4px; }
+.root[data-animated] .viewport { perspective: 1100px; }
+.root[data-animated] .slider, .root[data-animated] .milestones, .root[data-animated] .milestone { transform-style: preserve-3d; }
+.depth { transform-origin: center center; }
+.root[data-animated] .slider { padding-right: max(0px, calc((var(--timeline-frame-width, 0px) - var(--milestone-width)) / 2)); }
 .intro { margin-bottom: 32px; }
 .portrait { display: none; }
 .introTitle { margin: 0 0 8px; max-width: 220px; font-size: 25px; font-weight: 500; letter-spacing: -.04em; line-height: 1.15; }
@@ -49,3 +53,10 @@
   .company { font-size: 27px; }
   .description { font-size: 13px; line-height: 1.6; }
 }
+
+/* Keep the reading stage separate from the chronology line at every viewport size. */
+.root[data-animated] .milestones { grid-template-rows: 1fr; padding-bottom: 70px; }
+.root[data-animated] .milestone { grid-row: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 0 30px 60px; }
+.root[data-animated] .baseline { top: auto; bottom: 40px; }
+.root[data-animated] .milestone .stem { top: auto; bottom: -30px; transform-origin: bottom; }
+.root[data-animated] .milestone .dot { top: auto; bottom: -34px; }

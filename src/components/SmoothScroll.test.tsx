@@ -29,7 +29,7 @@ jest.mock("gsap", () => ({
 }));
 
 jest.mock("gsap/ScrollTrigger", () => ({
-  ScrollTrigger: { update: jest.fn(), refresh: jest.fn() },
+  ScrollTrigger: { update: jest.fn(), refresh: jest.fn(), config: jest.fn() },
 }));
 
 it("refreshes heading positions once when content resizes and cancels pending refreshes on unmount", () => {

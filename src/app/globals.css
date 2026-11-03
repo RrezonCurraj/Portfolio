@@ -91,12 +91,9 @@ section[id] { scroll-margin-top: 110px; }
 .header-actions { display: flex; align-items: center; gap: 6px; }
 .header-contact { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; padding: 12px 0 12px 18px; white-space: nowrap; }
 .header-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.menu-trigger, .menu-label, .mobile-section-nav { display: none; }
-.mobile-menu-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 12px; }
-.mobile-menu-actions .text-link { font-size: 13px; min-height: 44px; }
-.mobile-navigation { position: absolute; top: 100%; left: 0; right: 0; padding: 18px var(--page-gutter) 24px; border-bottom: 1px solid var(--border); background: var(--background); display: none; gap: 3px; }
-.mobile-navigation .section-link { padding: 13px 0; text-align: left; }
-.mobile-navigation .section-link { min-height: 44px; }
+.menu-trigger { display: inline-flex; gap: 8px; width: auto; padding-inline: 10px; }
+.menu-label { display: inline; font-size: 12px; }
+.mobile-section-nav { display: none; }
 
 .scroll-rail { position: fixed; inset: 0 0 0 auto; width: var(--rail-width); z-index: 70; border-left: 1px solid var(--border); background: var(--background); }
 .rail-navigation { position: absolute; top: 28px; left: 12px; right: 58px; display: flex; flex-direction: column; align-items: flex-end; }
@@ -311,13 +308,11 @@ section[id] { scroll-margin-top: 110px; }
   .mobile-section-link.is-active { color: var(--foreground); border-bottom-color: var(--accent); background: var(--surface-muted); }
   .menu-trigger { gap: 8px; width: auto; padding-inline: 10px; }
   .menu-label { display: inline; font-size: 12px; }
-  .mobile-navigation { max-height: calc(100dvh - var(--sticky-header-height, 108px)); overflow-y: auto; overscroll-behavior: contain; }
   .wordmark { font-size: 26px; }
   .header-actions { gap: 0; }
   .header-contact { padding-left: 5px; padding-right: 5px; font-size: 12px; gap: 4px; }
   .command-trigger { display: none; }
   .menu-trigger { display: inline-flex; }
-  .mobile-navigation { display: grid; }
   .resume-return { font-size: 12px; gap: 6px; }
   .resume-return>span { max-width: 85px; text-align: left; }
   .rail-navigation, .rail-progress { display: none; }

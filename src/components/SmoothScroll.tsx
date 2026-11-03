@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cancelSectionNavigation, navigateToSection, IMMEDIATE_SCROLL_EVENT, SECTION_SCROLL_EVENT, type SectionScrollRequest } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const pathname = usePathname();

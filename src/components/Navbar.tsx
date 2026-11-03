@@ -1,22 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Menu, Search, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Menu, Search } from "lucide-react";
 import { portfolioCopy, portfolioData } from "@/data/portfolio";
 import { useMode } from "@/components/Providers";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { RailNavigation } from "@/components/RailNavigation";
 import { MobileNavigation } from "@/components/MobileNavigation";
+import { FullScreenMenu } from "@/components/FullScreenMenu";
 import { useCompactLayout } from "@/lib/useCompactLayout";
 import { ScrollRuler } from "@/components/ScrollRuler";
 import { openCommandPalette } from "@/components/CommandPalette";
 import { prefersReducedMotion } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const { isRecruiterMode, toggleMode, theme } = useMode();
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const [scroll, setScroll] = useState({ progress: 0, active: "home" });
   const menuButton = useRef<HTMLButtonElement>(null);
   const copy = portfolioCopy.header;
@@ -104,33 +105,6 @@ export function Navbar() {
     };
   }, [isRecruiterMode, compact]);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [menuOpen]);
-
-  const sectionLinks = () =>
-    (compact ? portfolioCopy.mobile.background : portfolioCopy.navigation).map((item) => (
-      <a
-        key={item.id}
-        href={`#${item.id}`}
-        className={cn("section-link", scroll.active === item.id && "is-active")}
-        aria-current={scroll.active === item.id ? "location" : undefined}
-        onClick={() => {
-          setMenuOpen(false);
-        }}
-      >
-        {item.label}
-      </a>
-    ));
-
   return (
     <>
       <header ref={header} className="site-header" onClick={(event) => {
@@ -191,36 +165,20 @@ export function Navbar() {
             ref={menuButton}
             type="button"
             className="icon-button menu-trigger"
-            aria-label={menuOpen ? copy.closeMenu : copy.openMenu}
+            aria-label={copy.openMenu}
             aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
+            aria-controls="site-menu"
+            aria-haspopup="dialog"
             onClick={() => setMenuOpen((open) => !open)}
           >
             <span className="menu-label">{portfolioCopy.mobile.menu}</span>
-            {menuOpen ? (
-              <X size={20} aria-hidden="true" />
-            ) : (
-              <Menu size={20} aria-hidden="true" />
-            )}
+            <Menu size={20} aria-hidden="true" />
           </button>
         </div>
         </div>
         {compact && !isRecruiterMode && <MobileNavigation items={portfolioCopy.mobile.navigation} activeId={activeGroup} />}
-        {menuOpen && (
-          <nav
-            id="mobile-navigation"
-            className="mobile-navigation"
-            aria-label={copy.additionalNavigation}
-          >
-            {!isRecruiterMode && sectionLinks()}
-            <div className="mobile-menu-actions">
-              <a href="/Rrezon_Curraj_CV.pdf" download className="text-link">{portfolioCopy.hero.cv}<ArrowUpRight size={16} aria-hidden="true" /></a>
-              {compact && <ThemeToggle />}
-              {!isRecruiterMode && <button type="button" className="text-link" onClick={() => { setMenuOpen(false); toggleMode(); }}>{copy.resume}<ArrowUpRight size={16} aria-hidden="true" /></button>}
-            </div>
-          </nav>
-        )}
       </header>
+      <FullScreenMenu open={menuOpen} activeId={scroll.active} triggerRef={menuButton} onRequestClose={closeMenu} />
       {!compact && <aside className="scroll-rail">
         <RailNavigation
           items={portfolioCopy.navigation}
