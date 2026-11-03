@@ -1,6 +1,5 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { portfolioCopy, portfolioData } from "@/data/portfolio";
-import { ResponsiveDisclosure } from "@/components/ui/ResponsiveDisclosure";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { ReactNode } from "react";
 
@@ -11,13 +10,11 @@ export function Contributions({ children }: { children?: ReactNode }) {
       id="contributions"
       className="section-shell content-section divided-section"
     >
-      <ResponsiveDisclosure anchorId="contributions" title={portfolioCopy.mobile.contributions} desktopHeading={
-        <SectionHeading
+      <SectionHeading
         number={copy.number}
         title={copy.title} compactTitle={portfolioCopy.mobile.contributions}
         description={copy.intro}
       />
-      }>
       {children}
       {portfolioData.contributions.map((contribution) => (
         <article key={contribution.project} className="contribution">
@@ -79,7 +76,6 @@ export function Contributions({ children }: { children?: ReactNode }) {
           </div>
         </article>
       ))}
-      </ResponsiveDisclosure>
     </section>
   );
 }
