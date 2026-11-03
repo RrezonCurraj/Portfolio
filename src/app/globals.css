@@ -143,6 +143,7 @@ section[id] { scroll-margin-top: 110px; }
 .availability { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono), sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
 .availability>span { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
 .hero-heading { margin-block: 32px 34px; font-size: clamp(70px, 9vw, 142px); line-height: .96; font-weight: 550; letter-spacing: -.075em; }
+.hero-heading:focus-visible { outline: none; }
 .hero-heading>span { display: block; }
 .hero-bottom { display: grid; grid-template-columns: minmax(0, 460px) auto; gap: 32px; align-items: end; justify-content: space-between; }
 .hero-bottom>p { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 440px; margin: 0; }
