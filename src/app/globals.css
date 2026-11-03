@@ -259,7 +259,9 @@ section[id] { scroll-margin-top: 110px; }
 .contact-success { padding: 36px 0; border-block: 1px solid var(--border); }
 .contact-success h3 { font-size: 23px; letter-spacing: -.03em; font-weight: 500; margin: 15px 0; }
 .contact-success p { color: var(--muted); font-size: 14px; line-height: 1.7; }
-.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--border); margin-top: 85px; padding-top: 25px; color: var(--muted); font-size: 10px; font-family: var(--font-mono), sans-serif; }
+.site-footer { border-top: 1px solid var(--border); margin-top: 85px; color: var(--muted); font-size: 10px; font-family: var(--font-mono), sans-serif; }
+.footer-wordmark { border-bottom: 1px solid var(--border); }
+.footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; }
 .footer-actions { display: flex; gap: 25px; align-items: center; }
 .footer-actions .text-link { color: var(--muted); font-size: 10px; }
 

@@ -8,6 +8,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { COMPACT_LAYOUT_QUERY } from "@/lib/useCompactLayout";
+import { MurmurationWordmark } from "@/components/ui/murmuration-wordmark";
 import { cn } from "@/lib/utils";
 import styles from "./Contact.module.css";
 
@@ -20,7 +21,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function Contact() {
   const copy = portfolioCopy.contact;
-  const { toggleMode } = useMode();
+  const { toggleMode, theme } = useMode();
   const submitting = useRef(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -244,17 +245,32 @@ export function Contact() {
         )}
       </div>
       <footer className="site-footer">
-        <span>
-          © {new Date().getFullYear()} {portfolioData.personal.name}
-        </span>
-        <div className="footer-actions">
-          <button type="button" onClick={toggleMode} className="text-link">
-            {portfolioCopy.header.resume}
-          </button>
-          <a href="#home" className="text-link">
-            {copy.backToTop}
-            <ArrowUp size={13} aria-hidden="true" />
-          </a>
+        <MurmurationWordmark
+          word={portfolioData.personal.name.split(" ")[0].toUpperCase()}
+          birds={6000}
+          flyFor={3}
+          holdFor={4}
+          reeds={false}
+          height="clamp(220px, 32vw, 420px)"
+          fontFamily="inherit"
+          palette={theme === "dark"
+            ? { skyTop: "#191a17", skyLow: "#22241e", sun: "#2d3027", ink: "#c9e58b" }
+            : { skyTop: "#f3f1e9", skyLow: "#eeede5", sun: "#e6e7dd", ink: "#53682d" }}
+          className="footer-wordmark"
+        />
+        <div className="footer-meta">
+          <span>
+            © {new Date().getFullYear()} {portfolioData.personal.name}
+          </span>
+          <div className="footer-actions">
+            <button type="button" onClick={toggleMode} className="text-link">
+              {portfolioCopy.header.resume}
+            </button>
+            <a href="#home" className="text-link">
+              {copy.backToTop}
+              <ArrowUp size={13} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </footer>
     </section>

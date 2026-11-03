@@ -531,6 +531,12 @@ export const portfolioData: PortfolioData = {
 };
 
 export const portfolioCopy = {
+  loadingScreen: {
+    label: "Loading portfolio",
+    discipline: "Design & development",
+    skip: "Skip intro",
+    logo: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 13 35 38"><path fill="currentColor" fill-rule="evenodd" d="M16 13h20c8 0 13 5 13 13 0 6-3 10-8 12l10 13H40L29 39h-4v12h-9V13Zm9 8v10h10c3 0 5-2 5-5s-2-5-5-5H25Z"/></svg>',
+  },
   navigation: [
     { id: "home", label: "Intro" },
     { id: "projects", label: "Work" },
