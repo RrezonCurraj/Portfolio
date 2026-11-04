@@ -62,6 +62,7 @@ export function Timeline({ items, title, periodLabel, label, hint, image, imageA
           depth,
           left: 0,
           width: 0,
+          focusRange: 0,
           focusY: 0,
           peakScale: context.conditions?.compact ? 1.12 : 1.28,
           depthPosition: NaN,
@@ -92,9 +93,14 @@ export function Timeline({ items, title, periodLabel, label, hint, image, imageA
         travel = Math.max(0, track.scrollWidth - width);
         const left = frame.getBoundingClientRect().left;
         const x = Number(gsap.getProperty(track, "x"));
-        for (const milestone of milestones) {
+        for (const [index, milestone] of milestones.entries()) {
           milestone.left = milestone.element.getBoundingClientRect().left - left - x;
           milestone.width = milestone.element.offsetWidth;
+          const next = milestones[index + 1];
+          const stride = next
+            ? next.element.offsetLeft - milestone.element.offsetLeft
+            : milestone.element.offsetLeft - (milestones[index - 1]?.element.offsetLeft ?? milestone.element.offsetLeft);
+          milestone.focusRange = (stride > 0 ? stride : milestone.width) * .85;
           milestone.focusY = (frame.clientHeight - 40) / 2 - (milestone.element.offsetTop + (milestone.depth?.offsetTop ?? 0) + (milestone.depth?.offsetHeight ?? 0) / 2);
           const desiredScale = context.conditions?.compact ? 1.12 : 1.28;
           milestone.peakScale = milestone.depth?.offsetHeight && frame.clientHeight
@@ -108,11 +114,11 @@ export function Timeline({ items, title, periodLabel, label, hint, image, imageA
         const offset = Number(gsap.getProperty(track, "x"));
         for (const milestone of milestones) {
           const x = milestone.left + offset;
-          const position = Math.round(gsap.utils.clamp(-1, 1, (x + milestone.width / 2 - width / 2) / (width * .55)) * 1000) / 1000;
+          const position = Math.round(gsap.utils.clamp(-1, 1, (x + milestone.width / 2 - width / 2) / milestone.focusRange) * 1000) / 1000;
           if (position !== milestone.depthPosition) {
             milestone.depthPosition = position;
             const distance = Math.abs(position);
-            const departure = gsap.utils.clamp(0, 1, (distance - .46) / .54);
+            const departure = gsap.utils.clamp(0, 1, (distance - .22) / .78);
             const focus = 1 - departure * departure * (3 - 2 * departure);
             const compact = context.conditions?.compact;
             const restingScale = Math.min(compact ? .78 : .64, milestone.peakScale * .8);
