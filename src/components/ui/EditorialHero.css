@@ -2,7 +2,7 @@
 [data-slot='elias'],
 .ea-hero {
   --color-ea-page: var(--background);
-  --color-ea-accent: #ff4829;
+  --color-ea-accent: var(--primary);
   --color-ea-ink: var(--foreground);
   --color-ea-muted: var(--muted-strong);
   --color-ea-paper: var(--surface-muted);
@@ -200,7 +200,7 @@
 }
 
 /**
- * On narrower screens the name and sculpture form one figure;
+ * On narrower screens the name and weave form one figure;
  * the introduction, the writing pad, the book and the social links follow it
  */
 .ea-stage {
@@ -277,56 +277,31 @@
   margin-right: -0.05em;
 }
 
-.ea-sculpture {
+.ea-weave {
   position: relative;
   z-index: 2;
-  width: min(74cqw, 460px);
-  aspect-ratio: 1;
-  margin: -7cqw auto -2cqw;
+  width: min(86cqw, 520px);
+  aspect-ratio: 1.22;
+  margin: 12px auto 0;
   pointer-events: none;
-}
-
-.ea-sculpture-surface {
-  position: absolute;
-  inset: 0;
   isolation: isolate;
 }
 
-.ea-sculpture-surface::before {
+.ea-weave::before {
   content: '';
   position: absolute;
-  inset: 9%;
-  border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
-  border-radius: 50%;
-  transform: rotate(-28deg) scaleY(.82);
+  inset: 6% 9%;
+  opacity: .52;
+  background: radial-gradient(circle, var(--border-strong) .65px, transparent 1px) 0 0 / 11px 11px;
+  mask-image: radial-gradient(ellipse, black 42%, transparent 74%);
 }
 
-.ea-sculpture-surface::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: auto 15% 1% 15%;
-  height: 16%;
-  background: radial-gradient(ellipse, color-mix(in srgb, var(--foreground) 24%, transparent), transparent 70%);
-}
-
-.ea-sculpture-surface canvas {
+.ea-weave-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-
-.ea-sculpture-mark {
-  position: absolute;
-  inset: 14%;
-  background: linear-gradient(135deg, #edf2cb 2%, #84996a 28%, #ddecad 43%, #5d6c46 63%, #a5bb76 80%, #383f30);
-  mask: var(--sculpture-mark) center / contain no-repeat;
-  transform: rotate(-9deg) skewY(-5deg);
-  transition: opacity 160ms ease;
-}
-
-[data-sculpture-ready] .ea-sculpture-mark { opacity: 0; }
 
 .ea-intro {
   grid-area: intro;
@@ -636,7 +611,7 @@
   aspect-ratio: 1;
   margin: -8.5cqw 0 0 -8.5cqw;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ff7457, var(--color-ea-accent) 55%, #c9361c);
+  background: radial-gradient(circle at 35% 30%, #c9e58b, #788e43 55%, #3a4926);
   box-shadow:
     0 3px 6px rgb(23 20 18 / 0.3),
     inset 0 0 0 0.9cqw rgb(255 255 255 / 0.16);
@@ -844,12 +819,12 @@
     width: min(100%, 330 * var(--ea-u));
   }
 
-  .ea-sculpture {
-    --ea-sculpture-top: min(calc(var(--ea-top) + 222 * var(--ea-u)), calc(100cqh - 44cqw));
+  .ea-weave {
+    --ea-weave-top: min(calc(var(--ea-top) + 292 * var(--ea-u)), calc(100cqh - 36cqw));
     position: absolute;
-    top: var(--ea-sculpture-top);
-    left: 24cqw;
-    width: min(46cqw, 526px, calc(100cqh - var(--ea-sculpture-top) + 16px));
+    top: var(--ea-weave-top);
+    left: 21cqw;
+    width: min(50cqw, 550px, calc((100cqh - var(--ea-weave-top)) * 1.22));
     margin: 0;
   }
 
@@ -1208,10 +1183,10 @@
 }
 .ea-name:focus-visible { outline: none; }
 .ea-hero .ea-intro-roles { letter-spacing: .08em; }
-.ea-hero .ea-book-page-chapter { color: #a63620; }
+.ea-hero .ea-book-page-chapter { color: #53682d; }
 .ea-hero .ea-book-page-text { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; }
 .ea-hero .ea-socials { flex-wrap: wrap; }
-.ea-book-arrow .ea-cta-mark { color: #171412; }
+.ea-book-arrow .ea-cta-mark { color: var(--primary-foreground); }
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
   .ea-socials { max-width: 22cqw; gap: 0 6px; }
   .ea-stage { min-height: max(600px, calc(var(--ea-w) * 621 / 1600 + 40px)); }
@@ -1224,6 +1199,7 @@
 .ea-letter-sheet, .ea-book-page, .ea-book-cover-inside {
   --color-ea-ink: #23241e;
   --color-ea-muted: #57594d;
+  --color-ea-accent: #53682d;
   color: var(--color-ea-ink);
 }
 .ea-hero .ea-book-title { font-size: var(--ea-cover-font, 8.3cqh); }

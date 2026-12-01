@@ -7,7 +7,7 @@ const { personal, projects } = portfolioData;
 const { desktopPortfolio: copy } = portfolioCopy;
 const [first, ...surname] = personal.name.split(" ");
 const covers: Pick<EliasBook, "art" | "colors">[] = [
-  { art: "sunrise", colors: { cover: "#f8dccb", type: "#171412", spine: "#ff9f80" } },
+  { art: "sunrise", colors: { cover: "#e1ebcc", type: "#171412", spine: "#a5bd67" } },
   { art: "lamp", colors: { cover: "#d3e3d2", type: "#171412", spine: "#8fb59a" } },
   { art: "path", colors: { cover: "#e2daf0", type: "#171412", spine: "#b4a6d8" } },
   { art: "days", colors: { cover: "#d3e6f1", type: "#171412", spine: "#a3c8de" } },

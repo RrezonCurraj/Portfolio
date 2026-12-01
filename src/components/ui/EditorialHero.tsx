@@ -4,7 +4,7 @@ import { createContext, Fragment, useCallback, useContext, useEffect, useRef, us
 import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
-import { EditorialSculpture } from '@/components/ui/EditorialSculpture'
+import { EditorialWeave } from '@/components/ui/EditorialWeave'
 import { cn } from '@/lib/utils'
 import './EditorialHero.css'
 import { ArrowUpRightIcon } from 'lucide-react'
@@ -62,11 +62,11 @@ export interface EliasSocialLink {
 
 export interface EliasMotion {
   /** When each part starts revealing, in seconds after the splash opens */
-  delays: { nav: number; first: number; last: number; sculpture: number; book: number; pad: number; intro: number; socials: number }
+  delays: { nav: number; first: number; last: number; weave: number; book: number; pad: number; intro: number; socials: number }
   /** Gap between one letter of the name rising and the next, in seconds */
   letterStagger: number
   /** How far each layer drifts as the cursor crosses the hero, in px */
-  depth: { sculpture: number; first: number; last: number }
+  depth: { first: number; last: number }
   /** The self-writing letter, in seconds */
   letter: { perCharacter: number; pauseAfterPunctuation: number; beforeSeal: number; press: number; sealHold: number }
   /** How far the book turns toward the cursor, in degrees */
@@ -110,9 +110,9 @@ export interface EliasProps {
 const EASE = [0.16, 1, 0.3, 1] as const
 
 const DEFAULT_MOTION: EliasMotion = {
-  delays: { nav: 0, first: 0.1, last: 0.25, sculpture: 0.4, book: 0.6, pad: 0.7, intro: 0.8, socials: 1.15 },
+  delays: { nav: 0, first: 0.1, last: 0.25, weave: 0.4, book: 0.6, pad: 0.7, intro: 0.8, socials: 1.15 },
   letterStagger: 0.055,
-  depth: { sculpture: 14, first: 6, last: 9 },
+  depth: { first: 6, last: 9 },
   letter: { perCharacter: 0.075, pauseAfterPunctuation: 0.36, beforeSeal: 1.4, press: 0.8, sealHold: 4.8 },
   bookTilt: 14,
   bookOpen: 34,
@@ -232,7 +232,7 @@ const AuthorCoverDays = (props: SVGProps< SVGSVGElement >) => {
           cx={day.x}
           cy={day.y}
           r={day.marked ? 5 : 3.4}
-          fill={day.marked ? '#ff9f80' : '#a3c8de'}
+          fill={day.marked ? '#a5bd67' : '#a3c8de'}
         />
       ))}
     </svg>
@@ -282,13 +282,13 @@ const AuthorCoverPath = (props: SVGProps< SVGSVGElement >) => {
 const AuthorCoverSunrise = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
-      <rect width='100' height='139' fill='#f8dccb' />
-      <circle cx='50' cy='96' r='38' fill='#fbe7da' />
-      <path d='M20 96a30 30 0 0 1 60 0Z' fill='#ff9f80' />
-      <rect y='96' width='100' height='43' fill='#f3c7ae' />
-      <rect x='14' y='104' width='72' height='2.4' rx='1.2' fill='#eab295' />
-      <rect x='24' y='112' width='52' height='2.4' rx='1.2' fill='#eab295' />
-      <rect x='34' y='120' width='32' height='2.4' rx='1.2' fill='#eab295' />
+      <rect width='100' height='139' fill='#e1ebcc' />
+      <circle cx='50' cy='96' r='38' fill='#f0f4df' />
+      <path d='M20 96a30 30 0 0 1 60 0Z' fill='#a5bd67' />
+      <rect y='96' width='100' height='43' fill='#cedda9' />
+      <rect x='14' y='104' width='72' height='2.4' rx='1.2' fill='#a9ba85' />
+      <rect x='24' y='112' width='52' height='2.4' rx='1.2' fill='#a9ba85' />
+      <rect x='34' y='120' width='32' height='2.4' rx='1.2' fill='#a9ba85' />
     </svg>
   )
 }
@@ -1161,8 +1161,6 @@ const HeroSection = () => {
   const lastX = useTransform(depthX, value => value * -MOTION.depth.last)
   const lastY = useTransform(depthY, value => value * -MOTION.depth.last * 0.3)
 
-  const sculptureX = useTransform(depthX, value => value * MOTION.depth.sculpture)
-
   // The spotlight's centre and radius, in px within the composition, handed to the CSS masks as variables
   const spotX = useMotionValue(0)
   const spotY = useMotionValue(0)
@@ -1308,13 +1306,12 @@ const HeroSection = () => {
               )}
 
               <m.div
-                className='ea-sculpture'
-                style={{ x: sculptureX }}
+                className='ea-weave'
                 initial={{ opacity: 0, scale: .92 }}
                 animate={started ? { opacity: 1, scale: 1 } : undefined}
-                transition={reveal(reduceMotion, delays.sculpture, 1.15)}
+                transition={reveal(reduceMotion, delays.weave, 1.15)}
               >
-                <EditorialSculpture started={started} />
+                <EditorialWeave started={started} x={depthX} y={depthY} />
               </m.div>
             </div>
 
