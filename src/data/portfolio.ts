@@ -592,6 +592,28 @@ export const portfolioCopy = {
     discipline: "Design & development",
     scroll: "Scroll to explore",
   },
+  desktopPortfolio: {
+    book: { href: "#projects", open: "Open project preview for", close: "Close and show the next project after", folio: "1" },
+    letter: {
+      eyebrow: "A note on craft",
+      greeting: "On building for the web,",
+      stamp: "Studio note",
+      postmark: "Design & code",
+      seal: "R",
+      sealing: "From my desk",
+      messages: [
+        "Start with a clear goal. Give the layout room to breathe and use motion to guide the eye.",
+        "Good design and solid engineering belong together. I want every interaction to feel intentional.",
+      ],
+      counter: "Note",
+    },
+    email: "Email",
+  },
+  mobilePortfolio: {
+    badges: ["React", "Next.js", "TypeScript", "UI design", "Accessibility", "GSAP", "Creative coding", "Open source", "Tailwind CSS", "WebGL", "Motion design", "Frontend"],
+    badgeHint: "Grab a badge and throw it",
+    email: "Email",
+  },
   projects: {
     number: "01",
     title: "Selected work",

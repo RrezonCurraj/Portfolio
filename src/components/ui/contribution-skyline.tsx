@@ -1094,8 +1094,14 @@ export function ContributionSkyline({
       io.observe(stage)
     } else enter()
 
+    let resizeFrame = 0
     const ro = new ResizeObserver(() => {
-      if (Math.round(stage.clientWidth) !== W) relayout()
+      if (resizeFrame || Math.round(stage.clientWidth) === W) return
+      // Relayout writes the observed stage's height, so do it outside the observer.
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0
+        if (Math.round(stage.clientWidth) !== W) relayout()
+      })
     })
     ro.observe(stage)
 
@@ -1137,6 +1143,7 @@ export function ContributionSkyline({
 
     return () => {
       if (raf) cancelAnimationFrame(raf)
+      cancelAnimationFrame(resizeFrame)
       io?.disconnect()
       ro.disconnect()
       mo.disconnect()

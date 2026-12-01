@@ -26,7 +26,7 @@ it("returns focus and scrolling to the new page heading when switching views", a
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Creative Frontend Developer",
+        name: "Rrezon Curraj",
       }),
     ).toHaveFocus(),
   );

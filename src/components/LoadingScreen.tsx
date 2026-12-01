@@ -163,7 +163,7 @@ export function LoadingScreen({ children }: { children: ReactNode }) {
         </div>
       )}
       <noscript><style>{".portfolio-loader{display:none!important}"}</style></noscript>
-      <div ref={content} className={styles.content} data-state={phase} inert={active} aria-hidden={active || undefined}>{children}</div>
+      <div ref={content} className={styles.content} data-portfolio-intro data-state={phase} inert={active} aria-hidden={active || undefined}>{children}</div>
     </>
   );
 }

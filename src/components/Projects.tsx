@@ -18,6 +18,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export function Projects() {
   const copy = portfolioCopy.projects;
   const [index, setIndex] = useState(0);
+  const activeIndex = useRef(0);
   const projects = portfolioData.projects;
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -31,6 +32,7 @@ export function Projects() {
       carousel.current?.seek(next);
       scrollImmediately(trigger.start + (next / (projects.length - 1)) * (trigger.end - trigger.start));
     }
+    activeIndex.current = next;
     setIndex(next);
   }, [projects.length]);
 
@@ -50,7 +52,11 @@ export function Projects() {
         ease: "none",
         onUpdate: () => {
           carousel.current?.seek(position.value);
-          setIndex(Math.round(position.value));
+          const next = Math.round(position.value);
+          if (next !== activeIndex.current) {
+            activeIndex.current = next;
+            setIndex(next);
+          }
         },
         scrollTrigger: {
           trigger: runway,

@@ -2,6 +2,8 @@
 
 import { useMode } from "@/components/Providers";
 import { Hero } from "@/components/Hero";
+import { MobilePortfolio } from "@/components/MobilePortfolio";
+import { useCompactLayout } from "@/lib/useCompactLayout";
 import { Projects } from "@/components/Projects";
 import { About } from "@/components/About";
 import { Skills } from "@/components/Skills";
@@ -13,6 +15,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 export function PageContent({ githubActivity }: { githubActivity?: ReactNode }) {
   const { isRecruiterMode } = useMode();
+  const compact = useCompactLayout();
   const content = useRef<HTMLDivElement>(null);
   const previousMode = useRef(isRecruiterMode);
   useEffect(() => {
@@ -29,8 +32,7 @@ export function PageContent({ githubActivity }: { githubActivity?: ReactNode }) 
         <RecruiterDashboard />
       ) : (
         <>
-          <Hero />
-          <Projects />
+          {compact ? <MobilePortfolio /> : <><Hero /><Projects /></>}
           <About />
           <Skills />
           <Experience />

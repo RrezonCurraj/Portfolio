@@ -57,6 +57,7 @@ function renderTimeline(reducedMotion = false, compact = false) {
   const viewport = view.getByRole("group");
   const root = viewport.parentElement!;
   const trigger = ScrollTrigger.getAll().find(entry => entry.trigger === root)!;
+  const track = viewport.firstElementChild!;
   const milestones = Array.from(root.querySelectorAll<HTMLElement>("[data-milestone]"));
   const dispose = () => {
     view.unmount();
@@ -65,7 +66,21 @@ function renderTimeline(reducedMotion = false, compact = false) {
     window.ResizeObserver = originalObserver;
   };
   return {
-    ...view, root, viewport, trigger, milestones, milestoneReads, disconnect,
+    ...view, root, viewport, trigger, track, milestones, milestoneReads, disconnect,
+    seekTrack(distance: number) {
+      const animation = trigger.animation!;
+      let low = 0;
+      let high = 1;
+      act(() => {
+        for (let step = 0; step < 24; step++) {
+          const middle = (low + high) / 2;
+          animation.progress(middle);
+          if (-Number(gsap.getProperty(track, "x")) < distance) low = middle;
+          else high = middle;
+        }
+        animation.progress(high);
+      });
+    },
     resize() {
       width = 500; travel = 1200; start = 600;
       act(() => { resize!([], {} as ResizeObserver); });
@@ -82,7 +97,7 @@ it("reveals milestones without per-frame geometry reads or tween allocations", (
     expect(Number(gsap.getProperty(fixture.milestones[0].querySelector("[data-reveal]")!, "opacity"))).toBe(0);
     fixture.milestoneReads.mockClear();
     set.mockClear();
-    act(() => { fixture.trigger.animation!.progress(0.604); });
+    fixture.seekTrack(604);
     expect(fixture.milestoneReads).not.toHaveBeenCalled();
     expect(set).not.toHaveBeenCalled();
     const stem = fixture.milestones[1].querySelector<HTMLElement>("[data-stem]")!;
@@ -90,9 +105,9 @@ it("reveals milestones without per-frame geometry reads or tween allocations", (
     expect(Number(gsap.getProperty(stem, "scaleY"))).toBeCloseTo(0.875, 3);
     expect(Number(gsap.getProperty(content, "y"))).toBeCloseTo(3, 3);
     expect(Number(gsap.getProperty(content, "opacity"))).toBeCloseTo(0.875, 3);
-    act(() => { fixture.trigger.animation!.progress(0.5); });
+    fixture.seekTrack(500);
     expect(Number(gsap.getProperty(content, "opacity"))).toBe(0);
-    act(() => { fixture.trigger.animation!.progress(0.604); });
+    fixture.seekTrack(604);
     expect(Number(gsap.getProperty(content, "opacity"))).toBeCloseTo(0.875, 3);
   } finally { set.mockRestore(); fixture.dispose(); }
 });
@@ -101,8 +116,7 @@ it("smooths compact touch scrolling while keeping keyboard destinations aligned"
   const fixture = renderTimeline(false, true);
   try {
     expect(fixture.trigger.vars.scrub).toBe(0.16);
-    fixture.trigger.start = 500;
-    fixture.trigger.end = 1500;
+    Object.assign(fixture.trigger, { start: 500, end: 1500 });
     act(() => { fixture.trigger.animation!.progress(0.1); });
     jest.mocked(window.scrollTo).mockClear();
     fireEvent.keyDown(fixture.viewport, { key: "End" });
@@ -114,11 +128,11 @@ it("brings an entry forward in focus and sends it back into blur as it leaves", 
   const fixture = renderTimeline();
   try {
     const depth = fixture.milestones[0].querySelector<HTMLElement>("[data-depth]")!;
-    act(() => { fixture.trigger.animation!.progress(.46); });
+    fixture.seekTrack(460);
     const focusedScale = Number(gsap.getProperty(depth, "scaleX"));
     expect(focusedScale).toBeCloseTo(1.28, 2);
     expect(depth.style.filter).toBe("blur(0.00px)");
-    act(() => { fixture.trigger.animation!.progress(.8); });
+    fixture.seekTrack(730);
     expect(Number(gsap.getProperty(depth, "scaleX"))).toBeLessThan(.8);
     expect(Number(gsap.getProperty(depth, "z"))).toBeLessThan(-400);
     expect(Number(gsap.getProperty(depth, "opacity"))).toBeLessThan(.5);
@@ -126,6 +140,31 @@ it("brings an entry forward in focus and sends it back into blur as it leaves", 
     fixture.unmount();
     expect(depth.style.transform).toBe("");
     expect(depth.style.filter).toBe("");
+  } finally { fixture.dispose(); }
+});
+
+it("holds the entry still while its text fills, then moves to the next entry", () => {
+  const fixture = renderTimeline();
+  try {
+    const animation = fixture.trigger.animation!;
+    const depth = fixture.milestones[0].querySelector<HTMLElement>("[data-depth]")!;
+    const travel = parseFloat(fixture.root.style.getPropertyValue("--timeline-travel"));
+    fixture.seekTrack(460);
+    const arrival = animation.progress();
+    const getFill = () => parseFloat(depth.style.getPropertyValue("--reading-fill"));
+
+    act(() => { animation.progress(arrival + 120 / travel); });
+    expect(Number(gsap.getProperty(fixture.track, "x"))).toBeCloseTo(-460);
+    expect(getFill()).toBeGreaterThan(0);
+    expect(getFill()).toBeLessThan(108);
+
+    act(() => { animation.progress(arrival + 340 / travel); });
+    expect(Number(gsap.getProperty(fixture.track, "x"))).toBeCloseTo(-460);
+    expect(getFill()).toBe(108);
+
+    act(() => { animation.progress(arrival + 460 / travel); });
+    expect(Number(gsap.getProperty(fixture.track, "x"))).toBeLessThan(-460);
+    expect(getFill()).toBe(108);
   } finally { fixture.dispose(); }
 });
 
@@ -146,13 +185,17 @@ it("refreshes reveal geometry after resize and keeps keyboard navigation aligned
   const fixture = renderTimeline();
   try {
     fixture.resize();
-    act(() => { fixture.trigger.animation!.progress(0.525); });
+    fixture.seekTrack(630);
     const content = fixture.milestones[1].querySelector<HTMLElement>("[data-reveal]")!;
     expect(Number(gsap.getProperty(content, "opacity"))).toBeCloseTo(0.875, 3);
-    act(() => { fixture.trigger.animation!.progress(0.1); });
+    const travel = parseFloat(fixture.root.style.getPropertyValue("--timeline-travel"));
+    Object.assign(fixture.trigger, { start: 500, end: 500 + travel, progress: 0 });
     jest.mocked(window.scrollTo).mockClear();
     fireEvent.keyDown(fixture.viewport, { key: "ArrowRight" });
-    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: fixture.trigger.start + 510, behavior: "instant" });
+    const [{ top }] = jest.mocked(window.scrollTo).mock.lastCall as unknown as [{ top: number }];
+    act(() => { fixture.trigger.animation!.progress((top - 500) / travel); });
+    expect(Number(gsap.getProperty(fixture.track, "x"))).toBeCloseTo(-510);
+    expect(fixture.milestones[0].querySelector<HTMLElement>("[data-depth]")?.style.getPropertyValue("--reading-fill")).toBe("108%");
     fixture.unmount();
     expect(fixture.disconnect).toHaveBeenCalledTimes(1);
     expect(fixture.root).not.toHaveAttribute("data-animated");

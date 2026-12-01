@@ -1,7 +1,6 @@
 import { portfolioCopy, portfolioData } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Timeline } from "@/components/ui/Timeline";
-import profileImage from "@/images/profile.png";
+import { Timeline, TimelineHeading } from "@/components/ui/Timeline";
 
 export function Experience() {
   const copy = portfolioCopy.experience;
@@ -14,14 +13,14 @@ export function Experience() {
         number={copy.number}
         title={copy.title} compactTitle={portfolioCopy.mobile.experience}
         description={copy.intro}
+        fillOnScroll
       />
       <Timeline
         title={portfolioData.personal.role}
         periodLabel={copy.timelinePeriod}
         label={copy.timelineLabel}
         hint={copy.timelineHint}
-        image={profileImage}
-        imageAlt={portfolioCopy.about.photoAlt}
+        showJourneyGraphic
         items={[...portfolioData.experience].sort((a, b) => a.startDate.localeCompare(b.startDate)).map(job => ({
           id: `${job.company}-${job.startDate}`, title: job.company, role: job.role,
           period: job.period, description: job.description,
@@ -29,7 +28,7 @@ export function Experience() {
       />
       {portfolioData.education.length > 0 && (
         <section id="education" aria-labelledby="education-heading">
-          <h3 id="education-heading" className="education-heading">{copy.education}</h3>
+          <TimelineHeading id="education-heading" title={copy.education} />
           <Timeline
             title={copy.educationTimelineTitle}
             periodLabel={copy.educationTimelinePeriod}
