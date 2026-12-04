@@ -243,38 +243,38 @@ export const portfolioData: PortfolioData = {
         "A resume analysis tool that turns a PDF into clear, actionable feedback for job seekers.",
       title: "Hireon - AI Resume Analyzer",
       description:
-        "Hireon is a modern web application that democratizes access to professional resume feedback using cutting-edge AI technology. Job seekers can upload their PDF resumes and receive instant, comprehensive analysis powered by Claude 3.7 Sonnet.",
-      tech: ["React", "TypeScript", "Tailwind CSS", "Claude 3.7", "Zustand"],
+        "Hireon gives job seekers structured feedback on their PDF resumes, including formatting, keyword coverage, clarity, and impact.",
+      tech: ["React", "TypeScript", "Tailwind CSS", "Puter.js", "Claude 3.7", "Zustand"],
       link: "https://ai-resumerr.vercel.app",
       github: "https://github.com/RrezonCurraj/ai-resume",
       image: "/projects/hireon.webp",
       metrics: [
         "Solo build, end-to-end",
         "Claude 3.7 Sonnet integration",
-        "Client-side PDF parsing",
+        "Browser-generated PDF preview",
       ],
       caseStudy: {
         role: "Solo. I handled design, frontend, AI integration, and deployment.",
         problem:
           "Most job seekers have no idea whether their CV will survive an ATS (Applicant Tracking System) filter. Professional review services cost between $50 and $200 per resume, so a lot of qualified candidates get silently rejected before a human ever sees their file.",
         approach:
-          "I built a browser-based tool that parses the candidate's PDF on the client, extracts its text, and sends structured prompts to Claude 3.7 Sonnet for an ATS-aware review. Feedback comes back in categorized sections (formatting, keyword coverage, clarity, impact) so the user gets actionable edits instead of a generic score.",
+          "Hireon uploads the resume PDF to Puter and gives the AI a reference to the file, along with instructions for an ATS-aware review. Feedback comes back in sections on formatting, keyword coverage, clarity, and impact so the user gets actionable edits instead of a generic score.",
         decisions: [
           {
             title: "Zustand over Redux / Context",
-            body: "The app has a handful of cross-cutting pieces of state (uploaded file, parse result, analysis response, loading flags) and no server. Redux would be ceremony; prop-drilling through Context would re-render half the tree on every analysis update. Zustand gave me selector-based subscriptions in ~50 lines of boilerplate.",
+            body: "Zustand keeps shared state such as authentication and language preferences easy to access without passing it down through the component tree. Puter provides storage and AI services, so the app does not need its own backend for those tasks.",
           },
           {
-            title: "Claude 3.7 Sonnet instead of a cheaper model",
+            title: "Claude 3.7 Sonnet as the primary model",
             body: "Earlier Claude and GPT-3.5 class models produced generic 'make your resume stronger' feedback that felt worse than a Google search. Sonnet 3.7 was the first model I tested that consistently caught ATS-specific issues like missing keywords for the target role, odd column layouts, and inconsistent verb tenses.",
           },
           {
-            title: "Parse the PDF in the browser",
-            body: "Uploading the raw PDF to a server means handling storage, deletion, and privacy disclosures for a file that often contains a home address and phone number. Parsing client-side keeps the file on the user's machine. Only the extracted text goes to the model.",
+            title: "Browser preview, cloud analysis",
+            body: "The browser generates a preview image from the PDF. Hireon uploads both the original PDF and the preview to Puter and passes a reference to the uploaded PDF for AI analysis. The original resume does not stay only on the device.",
           },
         ],
         stack:
-          "React + TypeScript for the UI, Tailwind for styling, Zustand for state, pdf.js for in-browser PDF text extraction, Claude 3.7 Sonnet via the Anthropic API for the analysis step. Deployed on Vercel.",
+          "React and TypeScript for the UI, Tailwind for styling, Zustand for state, and PDF.js for in-browser preview generation. Puter.js handles file storage and AI integration, with Claude 3.7 Sonnet as the primary model. Deployed on Vercel.",
         outcome:
           "I shipped it as a free tool. I used it on my own CV, and iterated on the prompts after watching where it gave weak feedback on real resumes from friends who tested it.",
         learnings:
