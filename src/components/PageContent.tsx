@@ -32,7 +32,8 @@ export function PageContent({ githubActivity }: { githubActivity?: ReactNode }) 
         <RecruiterDashboard />
       ) : (
         <>
-          {compact ? <MobilePortfolio /> : <><Hero /><Projects /></>}
+          {compact ? <MobilePortfolio /> : <Hero />}
+          <Projects />
           <About />
           <Skills />
           <Experience />

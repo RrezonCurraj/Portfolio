@@ -619,6 +619,13 @@ export const portfolioCopy = {
     title: "Selected work",
     intro:
       "A few things I’ve designed and built. Each with its own story, and a careful eye for the details.",
+    folder: {
+      title: "Project archive",
+      subtitle: "Design & development",
+      wordmark: "RC",
+      openLabel: "Open project folder",
+      closeLabel: "Close project folder",
+    },
     featured: "Featured project",
     carousel: {
       label: "Selected projects",
