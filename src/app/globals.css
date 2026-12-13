@@ -321,13 +321,12 @@ section[id] { scroll-margin-top: 110px; }
   .scroll-rail { display: none; }
   .site-header { min-height: 0; padding: calc(8px + env(safe-area-inset-top)) var(--page-gutter) 0; }
   .header-main { min-height: 44px; gap: 8px; }
-  .mobile-section-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: calc(-1 * var(--page-gutter)); }
+  .mobile-section-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 8px calc(-1 * var(--page-gutter)) 0; }
   .mobile-section-link { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 5px; font-size: 13px; color: var(--muted); border-bottom: 2px solid transparent; }
   .mobile-section-link.is-active { color: var(--foreground); border-bottom-color: var(--accent); background: var(--surface-muted); }
   .menu-trigger { gap: 8px; width: auto; padding-inline: 10px; }
   .menu-label { display: inline; font-size: 12px; }
   .wordmark { font-size: 26px; }
-  .header-actions { gap: 0; }
   .header-contact { padding-left: 5px; padding-right: 5px; font-size: 12px; gap: 4px; }
   .command-trigger { display: none; }
   .menu-trigger { display: inline-flex; }
