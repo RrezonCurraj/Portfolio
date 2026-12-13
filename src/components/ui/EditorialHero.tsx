@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'motion/react'
@@ -8,6 +9,8 @@ import { EditorialWeave } from '@/components/ui/EditorialWeave'
 import { cn } from '@/lib/utils'
 import './EditorialHero.css'
 import { ArrowUpRightIcon } from 'lucide-react'
+
+const BookLink = m.create(Link)
 
 /* ------------------------------ Props ------------------------------ */
 
@@ -1107,7 +1110,7 @@ const FeaturedBook = () => {
             ))}
           </m.span>
         </m.span>
-        <m.a
+        <BookLink
           href={book.href ?? BOOK_CARD.href}
           aria-label={`Read about ${book.title}`}
           className='ea-book-arrow relative shrink-0 rounded-full after:absolute after:-inset-2'
@@ -1120,7 +1123,7 @@ const FeaturedBook = () => {
             <ArrowUpRightIcon aria-hidden className='ea-cta-arrow ea-cta-arrow-out' strokeWidth={2} />
             <ArrowUpRightIcon aria-hidden className='ea-cta-arrow ea-cta-arrow-in' strokeWidth={2} />
           </span>
-        </m.a>
+        </BookLink>
       </figcaption>
     </figure>
   )

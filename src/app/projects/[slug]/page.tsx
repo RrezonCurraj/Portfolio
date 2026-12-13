@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { portfolioCopy, portfolioData, type Project } from "@/data/portfolio";
+import { AskButton } from "@/components/AskRrezon";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +54,7 @@ export default async function ProjectCaseStudyPage({
           <ArrowLeft size={16} aria-hidden="true" />
           {copy.back}
         </Link>
-        <ThemeToggle />
+        <div className="header-actions"><AskButton /><ThemeToggle /></div>
       </header>
       <p className="eyebrow">
         {copy.label} /{" "}

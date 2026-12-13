@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useContactDraft } from "@/components/ContactDraft";
+import { navigateToSection } from "@/lib/scroll";
 import { portfolioCopy, portfolioData } from "@/data/portfolio";
 import { ArrowUpRight, ArrowUp, Send, CheckCircle } from "lucide-react";
 import { useMode } from "@/components/Providers";
@@ -25,9 +27,23 @@ export function Contact() {
   const submitting = useRef(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const { message, setMessage, requested, setRequested } = useContactDraft();
   const [form, setForm] = useState<FormState>({ status: "idle" });
   const closingHeading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (!requested || form.status === "sending") return;
+    const frame = requestAnimationFrame(() => {
+      if (form.status !== "idle") {
+        setForm({ status: "idle" });
+        return;
+      }
+      setRequested(false);
+      void navigateToSection("contact", { behavior: "instant", focus: false });
+      document.getElementById("contact-message")?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [requested, setRequested, form.status]);
 
   useGSAP(() => {
     const heading = closingHeading.current;
@@ -207,6 +223,7 @@ export function Contact() {
               <label htmlFor="contact-message">{copy.message}</label>
               <textarea
                 id="contact-message"
+                dir="auto"
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 required

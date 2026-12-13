@@ -457,3 +457,35 @@ section[id] { scroll-margin-top: 110px; }
 @media (max-width: 767px) {
   .carousel-stage { height: clamp(240px, 65vw, 420px); --carousel-card-width: 84%; }
 }
+
+.client-links { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 12px; color: var(--muted-strong); font-size: 13px; }
+.client-links span { width: 100%; font-weight: 600; }
+.client-links a { text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.client-links a:hover { color: var(--primary); text-decoration-color: currentColor; }
+.automation-example { display: grid; gap: 20px; margin-top: 16px; background: var(--surface); border-left: 3px solid var(--primary); padding: clamp(20px, 3vw, 36px); }
+.automation-example .eyebrow { margin: 0; color: var(--primary); }
+.automation-example h3 { font-size: clamp(21px, 2vw, 30px); font-weight: 500; letter-spacing: -.035em; line-height: 1.14; }
+.automation-example blockquote { margin: 14px 0 8px; font-style: italic; }
+.automation-example div p { color: var(--muted-strong); font-size: 14px; line-height: 1.65; max-width: 68ch; }
+
+.ask-trigger { display: inline-flex; gap: 8px; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 30px; background: var(--accent); color: var(--accent-foreground); white-space: nowrap; font-size: 13px; font-weight: 550; }
+.ask-trigger:hover { background: var(--foreground); color: var(--background); }
+@media (min-width: 768px) and (max-width: 1170px) {
+  .header-role { display: none; }
+  .header-main { gap: 10px; }
+}
+@media (max-width: 550px) {
+  .ask-trigger { font-size: 12px; padding: 0 11px; gap: 6px; }
+  .resume-return { justify-content: center; width: 40px; }
+  .resume-return>span { display: none; }
+  .case-header .text-link { gap: 4px; font-size: 12px; }
+}
+@media (max-width: 390px) {
+  .menu-trigger { width: 40px; padding: 0; }
+  .menu-label { display: none; }
+  .site-header { padding-inline: 14px; }
+  .mobile-section-nav { margin-inline: -14px; }
+}
+@media print {
+  .ask-trigger, dialog[data-assistant], dialog[data-assistant]::backdrop { display: none !important; }
+}

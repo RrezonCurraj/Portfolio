@@ -18,6 +18,14 @@ export function Skills() {
           </ul>
         </div>
       ))}
+      <aside className="automation-example">
+        <p className="eyebrow">{copy.example.label}</p>
+        <div>
+          <h3>{copy.example.title}</h3>
+          <blockquote>{copy.example.request}</blockquote>
+          <p>{copy.example.description}</p>
+        </div>
+      </aside>
     </section>
   );
 }

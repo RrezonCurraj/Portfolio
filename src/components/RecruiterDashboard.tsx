@@ -1,5 +1,6 @@
 "use client";
 
+import { ClientLinks } from "@/components/ClientLinks";
 import { portfolioData } from "@/data/portfolio";
 import { Download, Mail, ExternalLink, Github, Briefcase, Code, User, GraduationCap, Layers, GitPullRequest } from "lucide-react";
 
@@ -91,7 +92,7 @@ export function RecruiterDashboard() {
                     <div className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background" />
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
                       <h3 className="text-lg font-bold text-foreground">{job.role}</h3>
-                      <span className="text-sm font-semibold text-primary">{job.period}</span>
+                      <span className="shrink-0 text-sm font-semibold text-primary">{job.period}</span>
                     </div>
                     <div className="text-md mb-3 font-medium text-muted-strong">{job.company}</div>
                     <ul className="list-none space-y-2 text-sm text-muted">
@@ -102,6 +103,7 @@ export function RecruiterDashboard() {
                         </li>
                       ))}
                     </ul>
+                    {job.clients && <ClientLinks clients={job.clients} />}
                   </div>
                 ))}
               </div>

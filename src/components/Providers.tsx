@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, useMemo, useSyncExternalStore, ReactNode } from "react";
+import { ContactDraftProvider } from "@/components/ContactDraft";
 
 type Theme = "light" | "dark";
 
@@ -54,7 +55,7 @@ export function ModeProvider({ children }: { children: ReactNode }) {
 
   return (
     <ModeContext.Provider value={value}>
-      {children}
+      <ContactDraftProvider>{children}</ContactDraftProvider>
     </ModeContext.Provider>
   );
 }

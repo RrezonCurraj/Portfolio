@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { AskRrezon } from "@/components/AskRrezon";
 import { GlassIconReveal } from "@/components/ui/liquid-glass-logo-reveal";
 import { portfolioCopy, portfolioData } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -162,6 +163,7 @@ export function LoadingScreen({ children }: { children: ReactNode }) {
           </button>
         </div>
       )}
+      {phase === "done" && <AskRrezon />}
       <noscript><style>{".portfolio-loader{display:none!important}"}</style></noscript>
       <div ref={content} className={styles.content} data-portfolio-intro data-state={phase} inert={active} aria-hidden={active || undefined}>{children}</div>
     </>

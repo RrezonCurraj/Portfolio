@@ -6,11 +6,14 @@ it("shows the experience timeline in chronological order with complete role desc
   render(<Experience />);
   const timeline = screen.getByRole("list", { name: "Career timeline" });
   const items = within(timeline).getAllByRole("listitem").filter(item => item.parentElement === timeline);
-  expect(items).toHaveLength(3);
+  expect(items).toHaveLength(4);
   expect(items.map(item => within(item).getByRole("heading", { level: 3 }).textContent)).toEqual([
-    "Demiraj Concepts", "StarLabs", "Freelance",
+    "Freelance", "Demiraj Concepts", "StarLabs", "Freelance",
   ]);
   for (const job of portfolioData.experience) {
+    for (const client of job.clients ?? []) {
+      expect(within(items[0]).getByRole("link", { name: client.name })).toHaveAttribute("href", client.instagram);
+    }
     expect(within(timeline).getByText(job.period)).toBeInTheDocument();
     for (const line of job.description.split("\n").filter(Boolean)) {
       expect(within(timeline).getByText(line.replace(/^[•-]\s*/, ""))).toBeInTheDocument();

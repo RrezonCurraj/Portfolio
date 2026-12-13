@@ -16,14 +16,14 @@ export function Experience() {
         fillOnScroll
       />
       <Timeline
-        title={portfolioData.personal.role}
+        title={copy.timelineTitle}
         periodLabel={copy.timelinePeriod}
         label={copy.timelineLabel}
         hint={copy.timelineHint}
         showJourneyGraphic
         items={[...portfolioData.experience].sort((a, b) => a.startDate.localeCompare(b.startDate)).map(job => ({
           id: `${job.company}-${job.startDate}`, title: job.company, role: job.role,
-          period: job.period, description: job.description,
+          period: job.period, description: job.description, clients: job.clients,
         }))}
       />
       {portfolioData.education.length > 0 && (

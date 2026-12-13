@@ -22,10 +22,13 @@ const spaceGrotesk = Space_Grotesk({
 
 const BASE_URL = "https://rrezon.dev";
 
+const title = `${portfolioData.personal.name} | ${portfolioData.personal.role}`;
+const description = portfolioData.personal.bio;
+
 export const metadata: Metadata = {
-  title: "Rrezon Curraj | Creative Frontend Developer",
-  description: "Creative Frontend Developer building motion-rich, accessible web experiences with React, Next.js, TypeScript, and modern interaction design.",
-  keywords: ["Rrezon", "Rrezon Curraj", "Creative Frontend Developer", "Frontend Developer", "Next.js", "React", "TypeScript", "GSAP", "Interactive Web Design"],
+  title,
+  description,
+  keywords: ["Rrezon", "Rrezon Curraj", portfolioData.personal.role, "AI Engineer", "AI automation", "Frontend Developer", "Next.js", "React", "TypeScript", "GSAP", "Interactive Web Design"],
   authors: [{ name: "Rrezon Curraj" }],
   creator: "Rrezon Curraj",
   metadataBase: new URL(BASE_URL),
@@ -33,22 +36,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: BASE_URL,
-    title: "Rrezon Curraj | Creative Frontend Developer",
-    description: "Motion-rich, accessible web experiences built with React, Next.js, and thoughtful interaction design.",
+    title,
+    description,
     siteName: "Rrezon Curraj Portfolio",
     images: [
       {
         url: `${BASE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Rrezon Curraj | Creative Frontend Developer",
+        alt: title,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rrezon Curraj | Creative Frontend Developer",
-    description: "I build motion-rich, accessible web experiences with React and Next.js.",
+    title,
+    description,
     images: [`${BASE_URL}/opengraph-image`],
   },
 };
@@ -58,13 +61,13 @@ const personSchema = {
   "@type": "Person",
   name: "Rrezon Curraj",
   url: "https://rrezon.dev",
-  jobTitle: "Creative Frontend Developer",
+  jobTitle: portfolioData.personal.role,
   email: portfolioData.personal.email,
   sameAs: [
     "https://github.com/RrezonCurraj",
     "https://www.linkedin.com/in/rrezon/",
   ],
-  knowsAbout: ["React", "Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Three.js", "Accessible Web Design"],
+  knowsAbout: ["React", "Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Three.js", "Accessible Web Design", "Claude API", "Gemini API", "n8n"],
 };
 
 export default function RootLayout({

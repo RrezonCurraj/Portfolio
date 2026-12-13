@@ -25,6 +25,8 @@ export interface Project {
   caseStudy?: CaseStudy;
 }
 
+export type Client = { name: string; instagram: string };
+
 interface PortfolioData {
   personal: {
     name: string;
@@ -58,6 +60,7 @@ interface PortfolioData {
   experience: {
     startDate: string;
     company: string;
+    clients?: Client[];
     role: string;
     period: string;
     description: string;
@@ -75,9 +78,9 @@ interface PortfolioData {
 export const portfolioData: PortfolioData = {
   personal: {
     name: "Rrezon Curraj",
-    role: "Creative Frontend Developer",
-    tagline: "I Build Digital Experiences.",
-    bio: "I build motion-rich, accessible web experiences with React and Next.js, combining strong visual design with production-ready frontend engineering.",
+    role: "Creative Developer & AI Engineer",
+    tagline: "Interactive websites and AI tools.",
+    bio: "I build interactive websites, AI-powered applications and automations that help businesses work smarter.",
     email: "info@rrezon.dev",
     contactFormRecipient: "rrezoncurraj10@gmail.com",
     github: "https://github.com/RrezonCurraj",
@@ -85,16 +88,16 @@ export const portfolioData: PortfolioData = {
   },
   about: [
     {
-      label: "Analyzing core directives...",
-      text: "With a passion for design and code, I bridge the gap between aesthetics and functionality.",
+      label: "Design",
+      text: "I’m based in Prizren, Kosovo. Managing social accounts and designing graphics taught me how much a brand can say with a single image. I bring that eye for detail to the websites I build.",
     },
     {
-      label: "Loading secondary protocols...",
-      text: "I start every project with a clear goal: to create something that not only looks good but works perfectly.",
+      label: "Development",
+      text: "I design and develop with React, Next.js and TypeScript. For Fibo, I built a 3D gallery and a quieter grid so visitors who prefer less motion can browse the same work.",
     },
     {
-      label: "Executing idle routines...",
-      text: "When I'm not coding, you can find me exploring new technologies, contributing to open source, or designing user interfaces that delight users.",
+      label: "AI and automation",
+      text: "I use AI in my daily coding and design work. I also build it into products. In Hireon, I used Claude through Puter.js to turn a résumé and a job description into specific edits a candidate can make.",
     },
   ],
   ticker: [
@@ -103,20 +106,26 @@ export const portfolioData: PortfolioData = {
     "Next.js",
     "TypeScript",
     "Tailwind CSS",
-    "Framer Motion",
+    "Claude API",
+    "n8n",
     "Node.js",
     "Based in GMT+1",
     "Open to remote",
   ],
   skillGroups: [
     {
-      title: "Core Expertise",
+      title: "Frontend engineering",
       description:
         "The tools I use to build responsive, production-ready interfaces.",
       skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
     },
     {
-      title: "Creative & Interaction",
+      title: "AI & automation",
+      description: "Language model integrations and automated workflows.",
+      skills: ["Claude API", "Gemini API", "n8n", "Puter.js", "Cloudflare Workers AI"],
+    },
+    {
+      title: "Creative development",
       description:
         "Motion and visual craft that make digital products feel distinctive.",
       skills: [
@@ -128,7 +137,7 @@ export const portfolioData: PortfolioData = {
       ],
     },
     {
-      title: "Supporting Technologies",
+      title: "Backend & infrastructure",
       description:
         "Backend and delivery tools I use when a product needs more than the interface.",
       skills: [
@@ -137,10 +146,47 @@ export const portfolioData: PortfolioData = {
         "REST APIs",
         "PostgreSQL",
         "Drizzle ORM",
+        "Docker",
+        "Vercel",
       ],
     },
   ],
   projects: [
+    {
+      slug: "hireon",
+      displayTitle: "Hireon",
+      category: "AI résumé analyzer · Design & development",
+      summary: "Job-specific résumé feedback in English and Albanian, powered by Claude through Puter.js.",
+      title: "Hireon - AI Resume Analyzer",
+      description: "Hireon compares a PDF résumé with a job description and suggests edits to structure, wording and keyword coverage in English or Albanian.",
+      tech: ["React", "TypeScript", "Puter.js", "Claude", "Zustand"],
+      link: "https://ai-resumerr.vercel.app",
+      github: "https://github.com/RrezonCurraj/ai-resume",
+      image: "/projects/hireon.webp",
+      metrics: ["Solo build", "English and Albanian", "Model fallback"],
+      caseStudy: {
+        role: "I designed the interface, built the React application, integrated Claude through Puter.js and deployed Hireon.",
+        problem: "A résumé can describe years of work and still leave out the skills a particular employer is looking for. Candidates need to know what to change before they apply.",
+        approach: "I paired the candidate’s PDF with the target role and job description. Hireon uploads the PDF and its preview to Puter, then requests structured feedback that the interface can display alongside the résumé.",
+        decisions: [
+          {
+            title: "Give each suggestion a place",
+            body: "A structured response separates keyword coverage, content, structure and skills. Candidates can review one area at a time and see where a change would help.",
+          },
+          {
+            title: "Support two languages",
+            body: "I wrote instructions for feedback in English and Albanian. Both versions use the same review sections, so the interface works in either language.",
+          },
+          {
+            title: "Recover from a failed request",
+            body: "If the initial model request fails, Hireon tries another model through Puter.js. The interface can show an error if the review still cannot be completed.",
+          },
+        ],
+        stack: "React, TypeScript, Tailwind CSS, Zustand, PDF.js and Claude through Puter.js.",
+        outcome: "Job seekers can upload a résumé, add a job description and review specific edits in their preferred language.",
+        learnings: "Designing the response format alongside the interface made it easier to turn a model’s review into a list of changes someone could act on.",
+      },
+    },
     {
       slug: "kosova-training-space",
       displayTitle: "Kosova Training",
@@ -233,52 +279,6 @@ export const portfolioData: PortfolioData = {
           "The bilingual website is live with localized content, responsive sections, a portfolio gallery, and contact and legal pages. No traffic or conversion figures are included here.",
         learnings:
           "The publication content remains available through a simpler presentation when the motion-heavy gallery is unsuitable.",
-      },
-    },
-    {
-      slug: "hireon",
-      displayTitle: "Hireon",
-      category: "Web application · Development",
-      summary:
-        "A resume analysis tool that turns a PDF into clear, actionable feedback for job seekers.",
-      title: "Hireon - AI Resume Analyzer",
-      description:
-        "Hireon gives job seekers structured feedback on their PDF resumes, including formatting, keyword coverage, clarity, and impact.",
-      tech: ["React", "TypeScript", "Tailwind CSS", "Puter.js", "Claude 3.7", "Zustand"],
-      link: "https://ai-resumerr.vercel.app",
-      github: "https://github.com/RrezonCurraj/ai-resume",
-      image: "/projects/hireon.webp",
-      metrics: [
-        "Solo build, end-to-end",
-        "Claude 3.7 Sonnet integration",
-        "Browser-generated PDF preview",
-      ],
-      caseStudy: {
-        role: "Solo. I handled design, frontend, AI integration, and deployment.",
-        problem:
-          "Most job seekers have no idea whether their CV will survive an ATS (Applicant Tracking System) filter. Professional review services cost between $50 and $200 per resume, so a lot of qualified candidates get silently rejected before a human ever sees their file.",
-        approach:
-          "Hireon uploads the resume PDF to Puter and gives the AI a reference to the file, along with instructions for an ATS-aware review. Feedback comes back in sections on formatting, keyword coverage, clarity, and impact so the user gets actionable edits instead of a generic score.",
-        decisions: [
-          {
-            title: "Zustand over Redux / Context",
-            body: "Zustand keeps shared state such as authentication and language preferences easy to access without passing it down through the component tree. Puter provides storage and AI services, so the app does not need its own backend for those tasks.",
-          },
-          {
-            title: "Claude 3.7 Sonnet as the primary model",
-            body: "Earlier Claude and GPT-3.5 class models produced generic 'make your resume stronger' feedback that felt worse than a Google search. Sonnet 3.7 was the first model I tested that consistently caught ATS-specific issues like missing keywords for the target role, odd column layouts, and inconsistent verb tenses.",
-          },
-          {
-            title: "Browser preview, cloud analysis",
-            body: "The browser generates a preview image from the PDF. Hireon uploads both the original PDF and the preview to Puter and passes a reference to the uploaded PDF for AI analysis. The original resume does not stay only on the device.",
-          },
-        ],
-        stack:
-          "React and TypeScript for the UI, Tailwind for styling, Zustand for state, and PDF.js for in-browser preview generation. Puter.js handles file storage and AI integration, with Claude 3.7 Sonnet as the primary model. Deployed on Vercel.",
-        outcome:
-          "I shipped it as a free tool. I used it on my own CV, and iterated on the prompts after watching where it gave weak feedback on real resumes from friends who tested it.",
-        learnings:
-          "Prompt design is the product. The difference between a 'meh' analyzer and a useful one was almost entirely in how I structured the system prompt and forced the model to return categorized, specific, rewrite-style suggestions instead of vague advice.",
       },
     },
     {
@@ -466,30 +466,40 @@ export const portfolioData: PortfolioData = {
       company: "Freelance",
       startDate: "2024-06",
       role: "Frontend Developer",
-      period: "06.2024 - Present",
-      description: `• Delivering pixel-perfect, responsive websites for small businesses, ensuring high conversion rates and optimal user experience.
-• Translating Figma designs into clean, semantic code using React, Next.js, and Tailwind CSS.
-• Managing the full client lifecycle from initial consultation and requirements gathering to deployment and maintenance.
-• Optimizing site performance and accessibility to meet modern web standards.`,
+      period: "Jun 2024 – Present",
+      description: `• Build multilingual websites and web apps for businesses using React, Next.js and TypeScript.
+• Take projects from the initial brief through design, API integration, deployment and maintenance.
+• Test responsive layouts, keyboard navigation and reduced-motion alternatives.`,
+    },
+    {
+      company: "Freelance",
+      startDate: "2022",
+      role: "Social Media Manager & Graphic Designer",
+      period: "2022 – Present",
+      description: "Manage social media accounts and design graphics for clients’ posts.",
+      clients: [
+        { name: "Katalea Residence", instagram: "https://www.instagram.com/katalearesidence/" },
+        { name: "Spitex Plus", instagram: "https://www.instagram.com/spitexplus/" },
+        { name: "NTSH Beli", instagram: "https://www.instagram.com/ntshbeli" },
+        { name: "Hidraulika", instagram: "https://www.instagram.com/hidraulika_/" },
+        { name: "Demiraj Concepts", instagram: "https://www.instagram.com/demirajconcepts" },
+      ],
     },
     {
       company: "Demiraj Concepts",
-      startDate: "2022",
-      role: "Web Developer and Graphic Designer",
-      period: "2022 - 2026",
-      description: `• Engineered custom web solutions using React and WordPress, delivering high-performance and SEO-optimized sites.
-• Spearheaded end-to-end branding initiatives, creating cohesive visual identities and marketing assets.
-• Translated complex client requirements into polished, functional digital products.`,
+      startDate: "2022-09",
+      role: "Web Developer & Graphic Designer (Freelance, part-time)",
+      period: "Sep 2022 – Jan 2026",
+      description: `• Delivered and maintained 10+ websites for Swiss clients using React and WordPress.
+• Produced 50+ brand and motion assets and coordinated revisions between Switzerland and Kosovo.`,
     },
     {
       company: "StarLabs",
       startDate: "2024-02",
-      role: "Web Developer (Internship)",
-      period: "02.2024 - 04.2024",
-      description: `• Built and optimized full-stack web applications using the MERN stack (MongoDB, Express, React, Node.js).
-• Partnered with UI/UX teams to implement responsive, pixel-perfect interfaces.
-• Diagnosed and resolved critical production bugs to improve application stability.
-• Implemented RESTful APIs to support scalable data handling.`,
+      role: "Web Developer Intern",
+      period: "Feb 2024 – Apr 2024",
+      description: `• Built React interfaces connected to Node.js, Express and MongoDB.
+• Resolved 20+ frontend and API defects through reviewed pull requests.`,
     },
   ],
   education: [
@@ -533,7 +543,7 @@ export const portfolioData: PortfolioData = {
 export const portfolioCopy = {
   loadingScreen: {
     label: "Loading portfolio",
-    discipline: "Design & development",
+    discipline: "Design, development & AI",
     skip: "Skip intro",
     logo: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 13 35 38"><path fill="currentColor" fill-rule="evenodd" d="M16 13h20c8 0 13 5 13 13 0 6-3 10-8 12l10 13H40L29 39h-4v12h-9V13Zm9 8v10h10c3 0 5-2 5-5s-2-5-5-5H25Z"/></svg>',
   },
@@ -586,10 +596,10 @@ export const portfolioCopy = {
   },
   hero: {
     availability: "Available for work",
-    lines: ["Creative", "frontend", "developer"],
+    lines: ["Creative", "Developer &", "AI Engineer"],
     work: "Selected work",
     cv: "Download CV",
-    discipline: "Design & development",
+    discipline: "Design, development & AI",
     scroll: "Scroll to explore",
   },
   desktopPortfolio: {
@@ -610,7 +620,7 @@ export const portfolioCopy = {
     email: "Email",
   },
   mobilePortfolio: {
-    badges: ["React", "Next.js", "TypeScript", "UI design", "Accessibility", "GSAP", "Creative coding", "Open source", "Tailwind CSS", "WebGL", "Motion design", "Frontend"],
+    badges: ["React", "Next.js", "TypeScript", "Claude API", "Accessibility", "GSAP", "Gemini API", "n8n", "Tailwind CSS", "WebGL", "Motion design", "Frontend"],
     badgeHint: "Grab a badge and throw it",
     email: "Email",
   },
@@ -618,7 +628,7 @@ export const portfolioCopy = {
     number: "01",
     title: "Selected work",
     intro:
-      "A few things I’ve designed and built. Each with its own story, and a careful eye for the details.",
+      "Explore the decisions behind my AI tools, bilingual websites and interactive design work.",
     folder: {
       title: "Project archive",
       subtitle: "Design & development",
@@ -642,16 +652,27 @@ export const portfolioCopy = {
   about: {
     number: "02",
     title: "A little about me",
-    heading: "Good design.\nSolid engineering.",
+    heading: "Design in motion.\nAI in practice.",
     cv: "More about my background",
     photoAlt: "Portrait of Rrezon Curraj",
     caption: "Rrezon Curraj / Design & code",
   },
-  skills: { title: "My toolkit", intro: "The tools behind the work." },
+  skills: {
+    title: "My toolkit",
+    intro: "The tools behind the work.",
+    example: {
+      label: "Example automation · n8n + Gemini",
+      title: "From a quote request to a useful reply",
+      request: "“Can you deliver 40 LED panels to Prishtina by Friday?”",
+      description: "I could use n8n to pass the request to Gemini. It would pick out the quantity, destination and deadline, then draft a question about the missing panel size and wattage. A sales rep would review the reply before sending it.",
+    },
+  },
   experience: {
     number: "03",
     title: "Along the way",
-    intro: "Experience in design, development, and bringing ideas to life.",
+    intro: "From managing social media and designing brand graphics to developing web applications.",
+    timelineTitle: "Work experience",
+    clients: "Selected clients",
     education: "Education & training",
     timelinePeriod: "2022 — Present",
     timelineLabel: "Career timeline",
@@ -726,3 +747,147 @@ export const portfolioCopy = {
     back: "Back to home",
   },
 } as const;
+
+export const assistantCopy = {
+  name: "Ask Rrezon",
+  label: "Portfolio assistant",
+  title: "What would you like to know?",
+  welcome: "Explore Rrezon’s work, see how he could help your team or draft a message together.",
+  suggestions: [
+    {
+      question: "What AI features has Rrezon built?",
+      answer: "Hireon compares a résumé with a job description. Rrezon integrated Claude through Puter.js to suggest edits in English and Albanian. This portfolio assistant is another example. It can help you explore his work and prepare an inquiry.",
+    },
+    {
+      question: "Which projects should I see first?",
+      answer: "Start with Hireon for AI integration, or Fibo for creative development. Fibo is a Spanish and English website for a Mexican design studio. Its 3D gallery has a grid alternative for visitors who prefer less motion.",
+    },
+    {
+      question: "Can he help with my business?",
+      answer: "Rrezon builds websites, product catalogs and automations. For NTSH Beli he connected an electrical products catalog to quote requests. He also manages social media and designs graphics for freelance clients. Share your project goals to start a conversation.",
+    },
+    {
+      question: "What experience would he bring to our team?",
+      answer: "Rrezon has built React and Next.js sites independently since June 2024. He delivered and maintained more than ten websites for Swiss clients with Demiraj Concepts. His open source work includes fixes and regression tests for Codenotch on macOS.",
+    },
+  ],
+  followUp: {
+    question: "What happens if the model fails?",
+    answer: "In Hireon, a failed analysis request triggers another attempt with a different model through Puter.js. If that fails too, the app can show an error so the candidate knows the review didn’t finish.",
+  },
+  saved: "Saved answer · English",
+  offline: "Live replies are unavailable. This is a saved English answer.",
+  skills: "Rrezon builds interfaces with React, Next.js and TypeScript. For AI and automation, he has used the Claude API, Gemini API, n8n and Puter.js. His creative toolkit includes GSAP, Three.js, Photoshop and Illustrator.",
+  social: "Since 2022, Rrezon has freelanced in social media management and graphic design. Selected clients include Katalea Residence, Spitex Plus, NTSH Beli, Hidraulika and Demiraj Concepts.",
+  pricing: "Rrezon handles availability, estimates and timelines directly. Describe the role or project in the contact form so he can respond to your specific needs.",
+  unavailable: "Live replies are unavailable. Try a saved question below or contact Rrezon directly.",
+  limited: "The conversation limit has been reached. Saved answers and contact options are still available.",
+  draftUnavailable: "Live drafting is unavailable. Here’s an editable English template.",
+  contact: "Contact Rrezon",
+  email: "Email",
+  cv: "CV",
+  projects: "Projects",
+  clear: "Clear chat",
+  close: "Close assistant",
+  placeholder: "Ask in any language…",
+  send: "Send question",
+  thinking: "Thinking…",
+  privacy: "Chat clears on refresh. Cloudflare processes live requests. Leave private details for the contact form.",
+  draft: "Draft a message",
+  edit: "Review draft",
+  draftHint: "Only this text goes to the contact form. You’ll decide when to send it.",
+  draftLabel: "Your message to Rrezon",
+  continue: "Continue to contact form",
+  back: "Back to chat",
+  conflict: "There’s already a message in the form. Which version would you like to use?",
+  keep: "Keep existing message",
+  replace: "Use reviewed draft",
+  long: "Shorten your message to fit the contact form.",
+  roleDraft: "Hi Rrezon,\n\nI’m reaching out about a role on our team. Your work with React, Next.js and AI integrations caught my eye. Would you be open to a conversation about the role and what you’d like to work on next?",
+  projectDraft: "Hi Rrezon,\n\nI’d like to discuss a project with you. Could we set up a short call to go over the scope, timeline and budget?",
+  related: (project: string) => `Hi Rrezon,\n\nI saw your work on ${project} and I’d like to explore something similar. Could we discuss the scope, timeline and budget for my project?`,
+} as const;
+
+export const cvData = {
+  location: "Prizren, Kosovo",
+  phone: "+383 49 517 192",
+  email: portfolioData.personal.contactFormRecipient,
+  website: "https://rrezon.dev/",
+  education: "BSc in Computer Science, Specialization in Software Design",
+  technicalSkills: [
+    "TypeScript", "JavaScript", "React", "Next.js", "HTML5", "CSS3", "Tailwind CSS",
+    "Zustand", "next-intl", "Node.js", "Express.js", "REST APIs", "PostgreSQL",
+    "Drizzle ORM", "MongoDB", "Appwrite", "Zod", "Git", "GitHub Actions", "Docker",
+    "Vercel", "GSAP", "Framer Motion", "React Three Fiber", "Accessibility",
+  ],
+  roles: [
+    {
+      company: "Freelance", start: "2024-06", employer: "Self-employed",
+      location: "Prizren, Kosovo - Remote", title: "Independent Frontend Developer",
+      bullets: [
+        "Deliver React and Next.js projects from discovery through deployment, including responsive UI, API integration, client feedback and maintenance.",
+        "Build accessible, multilingual interfaces and reusable components for small businesses.",
+      ],
+    },
+    {
+      company: "Freelance", start: "2022", employer: "Freelance",
+      title: "Social Media Manager & Graphic Designer",
+      bullets: ["Manage social media accounts and design graphics for client posts."],
+    },
+    {
+      company: "Demiraj Concepts", start: "2022-09", location: "Biel-Bienne, Switzerland",
+      title: "Web Developer & Graphic Designer (Freelance / Part-time)",
+      bullets: [
+        "Delivered and maintained 10+ Swiss client websites from brief to launch, translating brand systems into responsive interfaces and reusable components.",
+        "Coordinated timelines and revisions between Switzerland and Kosovo and produced 50+ brand and motion assets.",
+      ],
+    },
+    {
+      company: "StarLabs", start: "2024-02", location: "Prishtina, Kosovo",
+      title: "Web Developer Intern",
+      bullets: [
+        "Shipped React interfaces connected to Node.js, Express.js and MongoDB under senior-engineer code review.",
+        "Resolved 20+ frontend and API defects and delivered fixes through reviewed Git pull requests.",
+      ],
+    },
+  ],
+  contribution: {
+    detail: "(1k+ GitHub stars) | Open-Source Contributor", period: "Sep 2026",
+    stack: "Swift, XCTest, Bash, GitHub Actions, macOS",
+    bullets: [
+      "Fixed window positioning so the settings handle stays visible on all four screen edges and secondary displays. Added regression tests for each placement.",
+      "Fixed local development signing checks to require a valid code-signing identity. Added a shell test and a continuous integration check to catch regressions.",
+    ],
+  },
+  projects: [
+    {
+      slug: "hireon", name: "Hireon - AI Resume Analyzer", period: "Jun 2025 - Nov 2025",
+      stack: "React, TypeScript, Tailwind CSS, Zustand, Puter.js, Claude 3.7 Sonnet, Docker",
+      bullets: [
+        "Integrated Claude through Puter.js to compare a PDF résumé with a job description and suggest edits to structure, wording and keyword coverage in English or Albanian.",
+        "Added a fallback model for failed analysis requests and built reusable components to display feedback by category.",
+      ],
+    },
+    {
+      slug: "fibo", name: "Fibo - Strategic Brand Studio Website", period: "2026",
+      stack: "Next.js, React, TypeScript, next-intl, GSAP, React Three Fiber",
+      bullets: [
+        "Designed a responsive site for a Mexican brand studio with localized routes in Spanish and English.",
+        "Built an interactive WebGL gallery with a grid alternative for visitors who prefer reduced motion.",
+      ],
+    },
+    {
+      slug: "ask-rrezon", name: "Ask Rrezon - AI Portfolio Assistant", period: "In development",
+      stack: "Next.js, React, TypeScript, Cloudflare Workers AI",
+      bullets: [
+        "Built a chat panel that retains conversation history across project pages during a visit. Integrating Cloudflare Workers AI to answer questions in the visitor’s language using public portfolio information.",
+        "Added editable inquiry drafts that visitors can review and transfer to the contact form before sending.",
+      ],
+    },
+  ],
+  training: "iOS Developer Programme, Graphic Designer Programme",
+  azure: "AZ-900, AZ-104, AZ-305, AZ-700",
+  languages: "Albanian (native), English (C1), German (A2, currently studying B1)",
+  recognition: "ZAB comparability to a German bachelor's degree.",
+  availability: "Open to remote work and relocation.",
+};

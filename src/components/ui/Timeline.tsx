@@ -6,6 +6,8 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollImmediately } from "@/lib/scroll";
 import { COMPACT_LAYOUT_QUERY } from "@/lib/useCompactLayout";
+import { ClientLinks } from "@/components/ClientLinks";
+import type { Client } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import styles from "./Timeline.module.css";
 
@@ -17,6 +19,7 @@ export interface TimelineItem {
   title: string;
   role: string;
   description: string;
+  clients?: Client[];
 }
 
 function animateTextFill(element: HTMLElement, end: string, property = "--text-fill") {
@@ -335,6 +338,7 @@ export function Timeline({ items, title, periodLabel, label, hint, showJourneyGr
                         </li>
                       ))}
                     </ul>
+                    {item.clients && <ClientLinks clients={item.clients} />}
                   </div>
                 </li>
               );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Menu, Search } from "lucide-react";
 import { portfolioCopy, portfolioData } from "@/data/portfolio";
 import { useMode } from "@/components/Providers";
+import { AskButton } from "@/components/AskRrezon";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { RailNavigation } from "@/components/RailNavigation";
 import { MobileNavigation } from "@/components/MobileNavigation";
@@ -131,6 +132,7 @@ export function Navbar() {
         </Link>
         <span className="header-role">{portfolioData.personal.role}</span>
         <div className="header-actions">
+          <AskButton />
           {isRecruiterMode && (
             <button
               type="button"
