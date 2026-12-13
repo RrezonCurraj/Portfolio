@@ -188,6 +188,41 @@ export const portfolioData: PortfolioData = {
       },
     },
     {
+      slug: "dispatch",
+      displayTitle: "Dispatch",
+      category: "Business automation · Interactive demo",
+      summary: "An inbox demo that sorts sample requests, checks invoice details and drafts replies for review.",
+      title: "Dispatch - AI Review Inbox",
+      description: "Dispatch uses Cloudflare Workers AI to classify six fictional messages, extract invoice details and draft replies. Visitors can edit a draft, schedule a follow-up and download a calendar reminder. No email is sent.",
+      tech: ["Next.js", "TypeScript", "React", "Cloudflare Workers AI"],
+      link: "https://rrezon.dev/dispatch",
+      github: "https://github.com/RrezonCurraj/Portfolio/blob/main/src/components/Dispatch.tsx",
+      image: "/projects/dispatch.png",
+      metrics: ["Six fictional messages", "Three request types", "Editable drafts"],
+      caseStudy: {
+        role: "I designed the dashboard, built the review flow and integrated Cloudflare Workers AI.",
+        problem: "A sales inquiry, a booking issue and an invoice can land in the same inbox. Each needs a different response, and an incorrect invoice amount could be expensive.",
+        approach: "I built a demo with six fictional messages. Open the print invoice and select Run AI to see the extracted fields alongside the original message. Review the draft, then mark the task complete or set a follow-up.",
+        decisions: [
+          {
+            title: "Check the invoice fields",
+            body: "The server compares the extracted invoice number, total and due date with the known values in the sample. If any field differs, the existing review stays intact.",
+          },
+          {
+            title: "Keep edits private",
+            body: "The browser sends only a sample ID. The server supplies the fictional email to the model, and the edited reply stays in the visitor’s tab.",
+          },
+          {
+            title: "Leave the final decision to the reviewer",
+            body: "A reviewer can edit and copy a reply, reopen a completed request or download a calendar reminder. Completing a review never sends an email.",
+          },
+        ],
+        stack: "Next.js and TypeScript for the interface and server route, Cloudflare Workers AI for structured responses, and session storage for the review queue.",
+        outcome: "Visitors can try the full review flow on a phone or desktop without connecting an inbox. The time estimate uses four minutes per completed review as an illustrative assumption.",
+        learnings: "Testing the invoice examples showed why the amount, reference and due date need separate checks. A fluent draft alone cannot confirm those details.",
+      },
+    },
+    {
       slug: "kosova-training-space",
       displayTitle: "Kosova Training",
       category: "Education platform · Design & development",
@@ -756,7 +791,7 @@ export const assistantCopy = {
   suggestions: [
     {
       question: "What AI features has Rrezon built?",
-      answer: "Hireon compares a résumé with a job description. Rrezon integrated Claude through Puter.js to suggest edits in English and Albanian. This portfolio assistant is another example. It can help you explore his work and prepare an inquiry.",
+      answer: "Hireon compares a résumé with a job description using Claude through Puter.js. Dispatch sorts sample emails, checks invoice details and drafts replies. Ask Rrezon can answer questions about both projects and help you prepare an inquiry.",
     },
     {
       question: "Which projects should I see first?",
@@ -877,10 +912,10 @@ export const cvData = {
       ],
     },
     {
-      slug: "ask-rrezon", name: "Ask Rrezon - AI Portfolio Assistant", period: "In development",
+      slug: "ask-rrezon", name: "Ask Rrezon - AI Portfolio Assistant", period: "2026",
       stack: "Next.js, React, TypeScript, Cloudflare Workers AI",
       bullets: [
-        "Built a chat panel that retains conversation history across project pages during a visit. Integrating Cloudflare Workers AI to answer questions in the visitor’s language using public portfolio information.",
+        "Integrated Cloudflare Workers AI to answer questions in the visitor’s language using public portfolio data. Kept conversation history across project pages for the current visit.",
         "Added editable inquiry drafts that visitors can review and transfer to the contact form before sending.",
       ],
     },

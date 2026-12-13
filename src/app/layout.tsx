@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Space_Grotesk } from "next/font/google";
-import { SmoothScroll } from "@/components/SmoothScroll";
+import { PortfolioFrame } from "@/components/PortfolioFrame";
 import { ModeProvider } from "@/components/Providers";
-import { LoadingScreen } from "@/components/LoadingScreen";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { portfolioData } from "@/data/portfolio";
@@ -92,9 +91,7 @@ export default function RootLayout({
         className={`${archivo.variable} ${spaceGrotesk.variable} relative bg-background text-foreground antialiased`}
       >
         <ModeProvider>
-          <SmoothScroll>
-            <LoadingScreen>{children}</LoadingScreen>
-          </SmoothScroll>
+          <PortfolioFrame>{children}</PortfolioFrame>
         </ModeProvider>
         <Analytics />
         <SpeedInsights />

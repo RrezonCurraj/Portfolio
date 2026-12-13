@@ -143,8 +143,7 @@ for item in cv["projects"]:
     url = cv["website"] + ("projects/" + slug if project else "#ask-rrezon")
     row(f'<b>{link(item["name"], url)}</b>', date=item["period"])
     stack = f'<i>{escape(item["stack"])}</i>'
-    if project:
-        stack += " | " + link("Live", project["link"], True)
+    stack += " | " + link("Live", project["link"] if project else url, True)
     row(stack, leading=11.2, single=True)
     bullets(item["bullets"], project["github"] if slug == "hireon" else None)
     y -= 3
